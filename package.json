@@ -1,7 +1,7 @@
 {
   "name": "@v0idd0/gitstats",
-  "version": "2.0.3",
-  "description": "gitstats — local git analytics CLI. Lines of code, commits over time, contributors, heatmap, hotspots, bus factor, streaks, release cadence, burndown. Free forever from vøiddo.",
+  "version": "2.0.4",
+  "description": "Local git statistics: lines of code, commits over time, contributors, activity heatmap, hotspots, bus factor, streaks, release cadence and additions versus deletions.",
   "main": "src/analyzer.js",
   "bin": {
     "gitstats": "./bin/gitstats.js"
@@ -21,12 +21,11 @@
     "bus-factor",
     "streak",
     "churn",
-    "cli",
-    "voiddo"
+    "cli"
   ],
   "author": "vøiddo <support@voiddo.com> (https://voiddo.com)",
   "license": "MIT",
-  "homepage": "https://tools.voiddo.com/gitstats/?ref=gitstats-npm",
+  "homepage": "https://tools.voiddo.com/gitstats/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/voidd0/gitstats.git"
@@ -42,15 +41,10 @@
     "node": ">=14"
   },
   "files": [
-    "bin/",
-    "src/",
-    "LICENSE",
-    "README.md"
-  ],
-  "os": [
-    "darwin",
-    "linux",
-    "win32"
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
   ],
   "funding": {
     "type": "individual",

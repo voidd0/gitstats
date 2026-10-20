@@ -9,12 +9,12 @@
 
 ---
 
-**Local git analytics, no signup, no remote.** Run it in any repo and get an instant read on the codebase — LOC, contributors, commit heatmap, bug hotspots, bus factor, streaks, release cadence, burndown.
+**Local git analytics, no signup, no remote.** Run it in any repo and get an instant read on the codebase, LOC, contributors, commit heatmap, bug hotspots, bus factor, streaks, release cadence, burndown.
 
-Free forever gift from [vøiddo](https://voiddo.com).
+gift from [vøiddo](https://voiddo.com).
 
 ```
-  gitstats — tools.voiddo.com/gitstats
+  gitstats: tools.voiddo.com/gitstats
   ────────────────────────────
 
   SUMMARY
@@ -96,11 +96,11 @@ gitstats --csv --contributors > contributors.csv
 | `--contributors` | Top contributors leaderboard with commit bars |
 | `-H, --heatmap` | 52-week ASCII activity heatmap (GitHub-style) |
 | `--hotspots` | Most-changed files (churn analysis, bug-hotspot signal) |
-| `--bus-factor` | How many authors cover 50% of commits — low = risky |
+| `--bus-factor` | How many authors cover 50% of commits, low = risky |
 | `--weekday` | Commit distribution by day of week |
-| `--hours` | Commit distribution by hour of day (0–23) |
+| `--hours` | Commit distribution by hour of day (0-23) |
 | `--burn` | Additions vs deletions per month (green vs red bars) |
-| `--releases` | Git tag cadence — average gap between releases |
+| `--releases` | Git tag cadence: average gap between releases |
 | `--streak` | Longest + current daily commit streak |
 | `--coauthors` | Co-Authored-By trailer leaderboard |
 | `-a, --author <name>` | Per-author stats: commits, first/last, additions, deletions, net |
@@ -127,8 +127,8 @@ gitstats --csv --contributors > contributors.csv
 
 ## Features worth calling out
 
-### Hotspots — bug-hotspot signal
-Counts how many commits touched each file. Files at the top of the list are where churn concentrates — where bugs cluster, where refactors avoid, where onboarding hits hardest. A classic signal from *Your Code as a Crime Scene*, computed in under a second on any repo.
+### Hotspots: bug-hotspot signal
+Counts how many commits touched each file. Files at the top of the list are where churn concentrates, where bugs cluster, where refactors avoid, where onboarding hits hardest. A classic signal from *Your Code as a Crime Scene*, computed in under a second on any repo.
 
 ### Bus factor
 How many authors do you need to read to understand 50% of the repo's history? If the answer is 1, you have a people-risk problem, not a code problem. gitstats surfaces the raw number plus a ⚠ warning when it's ≤ 1.
@@ -146,7 +146,7 @@ Additions vs deletions per month as stacked green/red bars. Fast visual signal f
 `--range v1.0..v2.0 --hotspots` tells you which files changed most between two releases. Great for changelog prep and regression risk review.
 
 ### Shell-injection-safe
-Every `git` invocation uses `spawnSync('git', [...args])` — no shell interpolation — so `--author "x\"; rm -rf /"` is just a query with no matches, not a catastrophe.
+Every `git` invocation uses `spawnSync('git', [...args])`, no shell interpolation, so `--author "x\"; rm -rf /"` is just a query with no matches, not a catastrophe.
 
 ## Programmatic use
 
@@ -164,21 +164,9 @@ console.log('longest streak:', streak.longest);
 
 Exports: `isGitRepo`, `getRepoName`, `getCommitCount`, `getContributors`, `getLinesOfCode`, `getCommitsByDay`, `getCommitsByMonth`, `getCommitsByWeekday`, `getCommitsByHour`, `getFirstCommit`, `getLastCommit`, `getLastCommitRelative`, `generateHeatmap`, `getAuthorStats`, `getHotspots`, `getBusFactor`, `getStreak`, `getReleaseCadence`, `getCoauthors`, `getBurndown`.
 
-## From the same studio
-
-vøiddo builds sharp, free-forever CLIs for devs who are tired of paywalls:
-
-- [`@v0idd0/jsonyo`](https://tools.voiddo.com/jsonyo/?ref=gitstats-related-jsonyo-readme) — JSON that yells at you when it's broken
-- [`@v0idd0/tokcount`](https://tools.voiddo.com/tokcount/?ref=gitstats-related-tokcount-readme) — token counter for 60+ LLMs (GPT-5.4, Claude Opus 4.7, Gemini 3.1, Llama 4, Grok 4.1)
-- [`@v0idd0/ctxstuff`](https://tools.voiddo.com/ctxstuff/?ref=gitstats-related-ctxstuff-readme) — stuff a repo into an LLM context window
-- [`@v0idd0/promptdiff`](https://tools.voiddo.com/promptdiff/?ref=gitstats-related-promptdiff-readme) — diff two prompts with token impact + word-frequency delta
-- [`@v0idd0/httpwut`](https://tools.voiddo.com/httpwut/?ref=gitstats-related-httpwut-readme) — HTTP debugger with DNS/TCP/TLS phase timing
-
-Full catalog: [tools.voiddo.com](https://tools.voiddo.com/?ref=gitstats-catalog-readme).
-
 ## License
 
-MIT © [vøiddo](https://voiddo.com) — free forever, no asterisks.
+MIT © [vøiddo](https://voiddo.com), no asterisks.
 
 ## Links
 
@@ -191,4 +179,4 @@ MIT © [vøiddo](https://voiddo.com) — free forever, no asterisks.
 
 ---
 
-Built by [vøiddo](https://voiddo.com/) — a small studio shipping AI-flavoured products, free dev tools, Chrome extensions and weird browser games.
+Maintained by v0idd0.
