@@ -1,6 +1,6 @@
 {
   "name": "@v0idd0/gitstats",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "Statistics for a local git repository: lines of code, commits per month, contributors, activity heatmap, hotspots, bus factor, streaks and release cadence.",
   "main": "src/analyzer.js",
   "bin": {

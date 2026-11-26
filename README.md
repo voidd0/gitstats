@@ -62,7 +62,7 @@ $ gitstats --hotspots --top 5
 ## Usage
 
 ```text
-gitstats v2.0.5
+gitstats v2.0.6
 git statistics CLI
 
 Usage:

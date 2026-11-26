@@ -152,7 +152,7 @@ function printContributors(cwd, options, top = 10) {
     const c = contributors[i];
     const bar = makeBar(c.commits, max, 16);
     console.log(
-      `  ${String(i + 1).padStart(2)}. ${c.name.padEnd(20)} ${formatNumber(c.commits).padStart(6)} commits  ${CYAN}${bar}${RESET}`
+      `  ${String(i + 1).padStart(2)}. ${c.name.padEnd(20)} ${formatNumber(c.commits).padStart(6)} ${c.commits === 1 ? 'commit ' : 'commits'}  ${CYAN}${bar}${RESET}`
     );
   }
   if (contributors.length > top) {
@@ -222,7 +222,7 @@ function printBusFactor(cwd, options) {
   const bf = analyzer.getBusFactor(cwd, options);
   console.log(`  ${CYAN}BUS FACTOR${RESET}`);
   console.log(`  ${DIM}${'─'.repeat(10)}${RESET}`);
-  console.log(`  ${bf.factor} author(s) cover 50% of ${formatNumber(bf.totalCommits)} commits.`);
+  console.log(`  ${bf.factor} author(s) cover 50% of ${formatNumber(bf.totalCommits)} ${bf.totalCommits === 1 ? 'commit' : 'commits'}.`);
   for (const a of bf.authorsCovering) {
     const pct = bf.totalCommits ? ((a.commits / bf.totalCommits) * 100).toFixed(1) : '0';
     console.log(`    ${DIM}•${RESET} ${a.name.padEnd(22)} ${formatNumber(a.commits).padStart(6)}  ${pct}%`);
