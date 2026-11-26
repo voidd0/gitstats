@@ -4,7 +4,7 @@
   "description": "Statistics for a local git repository: lines of code, commits per month, contributors, activity heatmap, hotspots, bus factor, streaks and release cadence.",
   "main": "src/analyzer.js",
   "bin": {
-    "gitstats": "./bin/gitstats.js"
+    "gitstats": "bin/gitstats.js"
   },
   "scripts": {
     "test": "node test.js"
