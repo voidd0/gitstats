@@ -33,7 +33,7 @@ function runGit(args) {
 // Create a temp git repo for testing
 const tmpDir = path.join(os.tmpdir(), 'gitstats-test-' + Date.now());
 fs.mkdirSync(tmpDir);
-const nonGitDir = fs.mkdtempSync('/root/gitstats-nonrepo-');
+const nonGitDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gitstats-nonrepo-'));
 
 function setupTestRepo() {
   runGit(['init']);
