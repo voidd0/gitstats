@@ -1,47 +1,10 @@
 # gitstats
 
-[![npm version](https://img.shields.io/npm/v/@v0idd0/gitstats.svg?color=A0573A)](https://www.npmjs.com/package/@v0idd0/gitstats)
-[![npm downloads](https://img.shields.io/npm/dw/@v0idd0/gitstats.svg?color=1F1A14)](https://www.npmjs.com/package/@v0idd0/gitstats)
-[![License: MIT](https://img.shields.io/badge/license-MIT-A0573A.svg)](LICENSE)
-[![Node ≥14](https://img.shields.io/badge/node-%E2%89%A514-1F1A14)](package.json)
+Statistics for a local git repository: commits, contributors, lines of code by language, hotspots, activity heatmap and more. Use it to get a quick picture of a repo you have just cloned.
 
-**[Homepage](https://tools.voiddo.com/gitstats/?ref=gitstats-readme)** · **[GitHub](https://github.com/voidd0/gitstats)** · **[npm](https://www.npmjs.com/package/@v0idd0/gitstats)** · **[All tools](https://tools.voiddo.com/?ref=gitstats-catalog-readme)** · **[Contact](mailto:support@voiddo.com)**
-
----
-
-**Local git analytics, no signup, no remote.** Run it in any repo and get an instant read on the codebase, LOC, contributors, commit heatmap, bug hotspots, bus factor, streaks, release cadence, burndown.
-
-gift from [vøiddo](https://voiddo.com).
-
-```
-  gitstats: tools.voiddo.com/gitstats
-  ────────────────────────────
-
-  SUMMARY
-  ───────
-  Repository:   my-repo
-  Commits:      1,423
-  Contributors: 7
-  First commit: 2023-11-02
-  Last commit:  2026-04-22 (3 hours ago)
-
-  HOTSPOTS (most-changed files)
-  ────────
-     87  ██████████████  src/api/router.py
-     61  █████████░░░░░  src/models/user.py
-     54  ████████░░░░░░  src/services/billing.py
-     ...
-
-  BUS FACTOR
-  ──────────
-  2 author(s) cover 50% of 1423 commits.
-    • Jane Doe              612  43.0%
-    • John Smith            251  17.6%
-```
-
-## Why gitstats
-
-`git log | wc -l` gives you one number. `cloc` doesn't know about history. GitHub's "Insights" tab is behind a login, and it lies by omission (no bus-factor, no streaks, no hotspots). gitstats runs locally in your terminal, reads only what `git` already tells it, and surfaces the metrics that actually help you ship.
+[![npm](https://img.shields.io/npm/v/@v0idd0/gitstats?color=00f6d0&labelColor=050914)](https://www.npmjs.com/package/@v0idd0/gitstats)
+[![test](https://github.com/voidd0/gitstats/actions/workflows/test.yml/badge.svg)](https://github.com/voidd0/gitstats/actions/workflows/test.yml)
+[![license](https://img.shields.io/badge/license-MIT-00f6d0?labelColor=050914)](LICENSE)
 
 ## Install
 
@@ -49,134 +12,115 @@ gift from [vøiddo](https://voiddo.com).
 npm install -g @v0idd0/gitstats
 ```
 
-Or one-shot via `npx`:
+Or run it once without installing: `npx @v0idd0/gitstats --help`. Needs Node.js 18 or newer. No dependencies, but the `git` command must be on your PATH.
 
-```bash
-npx -y @v0idd0/gitstats --hotspots --top 30
+## Example
+
+Summary and lines of code for a clone of expressjs/cors (`git clone --depth 200`). Output from a real run on 2026-11-26:
+
+```console
+$ gitstats --summary --loc
+
+  gitstats
+  ────────────────────────────
+
+  SUMMARY
+  ───────
+  Repository:   cors
+  Commits:      202
+  Contributors: 38
+  First commit: 2016-08-25
+  Last commit:  2026-04-07 (8 months ago)
+
+  LINES OF CODE
+  ─────────────
+  js          1,172  ████████████████████  59%
+  yml           387  ███████░░░░░░░░░░░░░  20%
+  md            343  ██████░░░░░░░░░░░░░░  17%
+  json           43  █░░░░░░░░░░░░░░░░░░░  2%
+  other          29  ░░░░░░░░░░░░░░░░░░░░  1%
+  ─────────────────────────────────────────────
+  Total:      1,974 lines
 ```
 
-## Quickstart
+The five most-changed files in the same clone.
 
-```bash
-# Full dashboard (summary + LOC + contributors)
-gitstats
+```console
+$ gitstats --hotspots --top 5
 
-# Specific metrics
-gitstats --loc --commits --heatmap
-gitstats --hotspots --top 30
-gitstats --bus-factor
-gitstats --streak
-gitstats --releases
-gitstats --weekday --hours
-gitstats --burn                      # additions vs deletions per month
-gitstats --coauthors                 # Co-Authored-By leaderboard
-
-# Per-author deep-dive
-gitstats --author "Jane Doe"
-gitstats --author "Jane Doe" --streak --hotspots
-
-# Date / range filters
-gitstats --since 2026-01-01 --until 2026-03-31 --contributors
-gitstats --last-month
-gitstats --last-year
-gitstats --range v1.0.0..v2.0.0 --contributors --hotspots
-
-# Machine output
-gitstats --json --hotspots | jq '.hotspots[0]'
-gitstats --csv --contributors > contributors.csv
+  gitstats
+  ────────────────────────────
+  HOTSPOTS (most-changed files)
+  ────────
+     77  ██████████████  package.json
+     59  ███████████░░░  .travis.yml
+     29  █████░░░░░░░░░  README.md
+     16  ███░░░░░░░░░░░  .github/workflows/ci.yml
+     11  ██░░░░░░░░░░░░  lib/index.js
 ```
 
-## Metrics
+## Usage
 
-| Flag | What it shows |
-|------|---------------|
-| `--summary` | One-block overview: repo name, commit count, contributors, first/last commit |
-| `-l, --loc` | Lines of code by extension, with bars + percentages |
-| `-c, --commits` | Commits by month (last 12) |
-| `--contributors` | Top contributors leaderboard with commit bars |
-| `-H, --heatmap` | 52-week ASCII activity heatmap (GitHub-style) |
-| `--hotspots` | Most-changed files (churn analysis, bug-hotspot signal) |
-| `--bus-factor` | How many authors cover 50% of commits, low = risky |
-| `--weekday` | Commit distribution by day of week |
-| `--hours` | Commit distribution by hour of day (0-23) |
-| `--burn` | Additions vs deletions per month (green vs red bars) |
-| `--releases` | Git tag cadence: average gap between releases |
-| `--streak` | Longest + current daily commit streak |
-| `--coauthors` | Co-Authored-By trailer leaderboard |
-| `-a, --author <name>` | Per-author stats: commits, first/last, additions, deletions, net |
+```text
+gitstats v2.0.5
+git statistics CLI
 
-## Filters
+Usage:
+  gitstats [path] [metrics...] [filters...] [format]
 
-| Flag | Description |
-|------|-------------|
-| `--since <date>` | Include commits on/after this date |
-| `--until <date>` | Include commits on/before this date |
-| `--last-month` | Shortcut for `--since 30 days ago` |
-| `--last-year` | Shortcut for `--since 1 year ago` |
-| `--range <rev1..rev2>` | Limit to a ref range (e.g. `v1.0..v2.0`) |
+Metrics:
+  --summary              Quick one-block overview (default when no metric is picked)
+  -l, --loc              Lines of code by extension
+  -c, --commits          Commits by month
+  --contributors         Contributors leaderboard
+  -H, --heatmap          Activity heatmap (52 weeks, ASCII)
+  --hotspots             Most-changed files (bug hotspot / churn analysis)
+  --bus-factor           How many authors cover 50% of commits
+  --weekday              Commit distribution by day of week
+  --hours                Commit distribution by hour of day (0-23)
+  --burn                 Additions vs deletions per month
+  --releases             Release cadence (time between git tags)
+  --streak               Longest + current daily commit streak
+  --coauthors            Co-Authored-By leaderboard
+  -a, --author <name>    Per-author stats (use alone or with other metrics)
 
-## Output
+Filters:
+  --since <date>         Only include commits on/after this date
+  --until <date>         Only include commits on/before this date
+  --last-month           Alias for --since <30 days ago>
+  --last-year            Alias for --since <1 year ago>
+  --range <rev1..rev2>   Limit to a ref range (e.g. v1.0..v2.0)
 
-| Flag | Description |
-|------|-------------|
-| `--json` | Emit the picked metrics as JSON |
-| `--csv` | Emit contributors / LOC / hotspots / summary as CSV |
-| `--top <N>` | Limit hotspots / contributors rows (default 20) |
-| `-h, --help` | Show help |
-| `--version` | Show version |
+Output:
+  --json                 Emit JSON (respects --hotspots / --bus-factor / --streak etc)
+  --csv                  Emit CSV (contributors, loc, or summary)
+  --top <N>              Limit rows for hotspots/contributors (default 20)
+  -h, --help             Show this help
+  --version              Show version
 
-## Features worth calling out
+Examples:
+  gitstats
+  gitstats /path/to/repo
+  gitstats --loc --commits --heatmap
+  gitstats --hotspots --top 30
+  gitstats --bus-factor
+  gitstats --streak --author "Jane Doe"
+  gitstats --releases
+  gitstats --range v1.0.0..v2.0.0 --contributors
+  gitstats --json --hotspots | jq '.[0]'
 
-### Hotspots: bug-hotspot signal
-Counts how many commits touched each file. Files at the top of the list are where churn concentrates, where bugs cluster, where refactors avoid, where onboarding hits hardest. A classic signal from *Your Code as a Crime Scene*, computed in under a second on any repo.
-
-### Bus factor
-How many authors do you need to read to understand 50% of the repo's history? If the answer is 1, you have a people-risk problem, not a code problem. gitstats surfaces the raw number plus a ⚠ warning when it's ≤ 1.
-
-### Streak
-Longest and current consecutive-day commit streak. Useful for solo-dev retros, not as a productivity cudgel.
-
-### Release cadence
-Reads `refs/tags`, computes average gap between tags, and shows your last 5 release intervals. Useful for "are we shipping faster or slower than last quarter?" without pulling up GitHub.
-
-### Burndown
-Additions vs deletions per month as stacked green/red bars. Fast visual signal for "is this codebase growing unbounded or being maintained?"
-
-### Range-aware everything
-`--range v1.0..v2.0 --hotspots` tells you which files changed most between two releases. Great for changelog prep and regression risk review.
-
-### Shell-injection-safe
-Every `git` invocation uses `spawnSync('git', [...args])`, no shell interpolation, so `--author "x\"; rm -rf /"` is just a query with no matches, not a catastrophe.
-
-## Programmatic use
-
-```js
-const analyzer = require('@v0idd0/gitstats/src/analyzer');
-
-const hotspots = analyzer.getHotspots(process.cwd(), {}, 10);
-const bf = analyzer.getBusFactor(process.cwd());
-const streak = analyzer.getStreak(process.cwd());
-
-console.log('top hotspot:', hotspots[0]);
-console.log('bus factor:', bf.factor);
-console.log('longest streak:', streak.longest);
+Docs and issues: https://github.com/voidd0/gitstats
 ```
 
-Exports: `isGitRepo`, `getRepoName`, `getCommitCount`, `getContributors`, `getLinesOfCode`, `getCommitsByDay`, `getCommitsByMonth`, `getCommitsByWeekday`, `getCommitsByHour`, `getFirstCommit`, `getLastCommit`, `getLastCommitRelative`, `generateHeatmap`, `getAuthorStats`, `getHotspots`, `getBusFactor`, `getStreak`, `getReleaseCadence`, `getCoauthors`, `getBurndown`.
+## Notes
+
+The numbers cover the history that is present in the clone, so a shallow clone reports fewer commits than the full repository. Add `--json` to most metrics for machine output.
 
 ## License
 
-MIT © [vøiddo](https://voiddo.com), no asterisks.
-
-## Links
-
-- Docs: https://tools.voiddo.com/gitstats/?ref=gitstats-docs-readme
-- Source: https://github.com/voidd0/gitstats
-- npm: https://npmjs.com/package/@v0idd0/gitstats
-- Studio: https://voiddo.com/?ref=gitstats-studio-readme
-- Issues: https://github.com/voidd0/gitstats/issues
-- Support: support@voiddo.com
+MIT, see [LICENSE](LICENSE).
 
 ---
 
-Maintained by v0idd0.
+Made by [vøiddo](https://voiddo.com/?src=gh). More command line tools: [voiddo.com/packages](https://voiddo.com/packages/?src=gh).
+We also run data scrapers for job boards, shops and ad libraries: [voiddo.com/scrapers](https://voiddo.com/scrapers/?src=gh).

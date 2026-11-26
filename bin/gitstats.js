@@ -1,18 +1,16 @@
 #!/usr/bin/env node
-// gitstats — git statistics CLI, free forever from vøiddo.
-// https://voiddo.com/tools/gitstats/
 
 const analyzer = require('../src/analyzer');
-const { maybeShowPromo, getHelpFooter } = require('../src/promo');
 const path = require('path');
 
-const YELLOW = '\x1b[33m';
-const CYAN = '\x1b[36m';
-const GREEN = '\x1b[32m';
-const RED = '\x1b[31m';
-const MAGENTA = '\x1b[35m';
-const DIM = '\x1b[2m';
-const RESET = '\x1b[0m';
+const COLOR = !process.env.NO_COLOR && process.stdout.isTTY;
+const YELLOW = COLOR ? '\x1b[33m' : '';
+const CYAN = COLOR ? '\x1b[36m' : '';
+const GREEN = COLOR ? '\x1b[32m' : '';
+const RED = COLOR ? '\x1b[31m' : '';
+const MAGENTA = COLOR ? '\x1b[35m' : '';
+const DIM = COLOR ? '\x1b[2m' : '';
+const RESET = COLOR ? '\x1b[0m' : '';
 
 const pkg = require('../package.json');
 const args = process.argv.slice(2);
@@ -53,7 +51,7 @@ function makeBar(value, max, width = 20) {
 function showHelp() {
   console.log(`
 ${YELLOW}gitstats${RESET} ${DIM}v${pkg.version}${RESET}
-${DIM}git statistics CLI — free forever from vøiddo${RESET}
+${DIM}git statistics CLI${RESET}
 
 ${CYAN}Usage:${RESET}
   gitstats [path] [metrics...] [filters...] [format]
@@ -99,7 +97,7 @@ ${CYAN}Examples:${RESET}
   gitstats --range v1.0.0..v2.0.0 --contributors
   gitstats --json --hotspots | jq '.[0]'
 
-${DIM}docs: https://voiddo.com/tools/gitstats/${RESET}${getHelpFooter()}
+${DIM}Docs and issues: https://github.com/voidd0/gitstats${RESET}
 `);
 }
 
@@ -231,7 +229,7 @@ function printBusFactor(cwd, options) {
   }
   console.log();
   if (bf.factor <= 1) {
-    console.log(`  ${YELLOW}⚠  bus factor of 1 — a single author owns half the repo.${RESET}`);
+    console.log(`  ${YELLOW}⚠  bus factor of 1: a single author owns half the repo.${RESET}`);
     console.log();
   }
 }
@@ -454,12 +452,11 @@ function run() {
   }
 
   console.log();
-  console.log(`  ${YELLOW}gitstats${RESET} ${DIM}— voiddo.com/tools/gitstats${RESET}`);
+  console.log(`  ${YELLOW}gitstats${RESET}`);
   console.log(`  ${DIM}${'─'.repeat(28)}${RESET}`);
 
   if (author && !anyPicked) {
     printAuthorStats(cwd, author);
-    maybeShowPromo();
     return;
   }
 
@@ -478,7 +475,6 @@ function run() {
   if (picks.coauthors) printCoauthors(cwd, options, top);
   if (author) printAuthorStats(cwd, author);
 
-  maybeShowPromo();
 }
 
 run();

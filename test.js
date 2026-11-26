@@ -1,5 +1,3 @@
-// gitstats — tests. free forever from vøiddo. https://voiddo.com/tools/gitstats/
-
 const analyzer = require('./src/analyzer');
 const { spawnSync } = require('child_process');
 const fs = require('fs');

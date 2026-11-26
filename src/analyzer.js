@@ -1,4 +1,3 @@
-// gitstats — free forever from vøiddo. https://voiddo.com/tools/gitstats/
 // Git statistics analyzer: every shell-out is argv-based (spawnSync) so user-supplied
 // author/date/rev values cannot escape into the shell.
 
